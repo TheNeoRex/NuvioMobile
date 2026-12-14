@@ -1,0 +1,9 @@
+{
+  "name": "RexFlix",
+  "platform": "Android",
+  "applicationId": "com.rexflix.app.debug",
+  "distribution": "fullDebug",
+  "upstream": "NuvioMedia/NuvioMobile",
+  "upstreamCommit": "6ae08514ce0bbc2cef23fd3263691d74188f4b57",
+  "deviceTested": false
+}
