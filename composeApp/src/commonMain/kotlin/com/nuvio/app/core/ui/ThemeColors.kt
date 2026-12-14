@@ -95,13 +95,13 @@ object ThemeColors {
     )
 
     val Crimson = ThemeColorPalette(
-        secondary = Color(0xFFE53935),
+        secondary = Color(0xFFEF1235),
         secondaryVariant = Color(0xFFC62828),
-        nativeAccentHex = "#E53935",
+        nativeAccentHex = "#EF1235",
         focusRing = Color(0xFFFF5252),
         focusBackground = Color(0xFF3D1A1A),
-        background = Color(0xFF0D0D0D),
-        backgroundElevated = Color(0xFF1A1A1A),
+        background = Color(0xFF09090B),
+        backgroundElevated = Color(0xFF18181B),
         backgroundCard = Color(0xFF241A1A),
     )
 

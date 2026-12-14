@@ -196,6 +196,48 @@ fun PluginsSettingsPageContent(
             }
         }
 
+        NuvioSectionLabel("RexFlix provider setup")
+        NuvioSurfaceCard {
+            Text(
+                text = "Install your requested Nuvio plugin repositories. Existing repositories are preserved; unavailable links report an error.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            NuvioPrimaryButton(
+                text = if (isAdding) "Installing repositories…" else "Install RexFlix repositories",
+                enabled = !isAdding,
+                onClick = {
+                    isAdding = true
+                    coroutineScope.launch {
+                        val statuses = mutableListOf<String>()
+                        try {
+                            val candidates = listOf(
+                                "Yoru" to "https://raw.githubusercontent.com/yoruix/nuvio-providers/refs/heads/main/manifest.json",
+                                "All-in-One" to "https://raw.githubusercontent.com/D3adlyRocket/All-in-One-Nuvio/refs/heads/main/manifest.json",
+                                "Phisher98" to "https://raw.githubusercontent.com/phisher98/phisher-nuvio-providers/refs/heads/main/manifest.json",
+                                "Michat88" to "https://raw.githubusercontent.com/michat88/nuvio-providers/refs/heads/main/manifest.json",
+                            )
+                            for ((name, url) in candidates) {
+                                if (PluginRepository.uiState.value.repositories.any { it.manifestUrl == url }) {
+                                    statuses += "$name: already installed"
+                                    continue
+                                }
+                                message = "Installing $name…"
+                                when (val result = PluginRepository.addRepository(url)) {
+                                    is AddPluginRepositoryResult.Success -> statuses += "$name: installed"
+                                    is AddPluginRepositoryResult.Error -> statuses += "$name: ${result.message}"
+                                }
+                            }
+                            message = statuses.joinToString("\n")
+                        } finally {
+                            isAdding = false
+                        }
+                    }
+                },
+            )
+            message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
+
         NuvioSectionLabel(stringResource(Res.string.plugins_section_add_repo))
         NuvioSurfaceCard {
             NuvioInputField(
