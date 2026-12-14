@@ -20,6 +20,10 @@ jobs:
           packages: platform-tools
           log-accepted-android-sdk-licenses: false
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+      - name: Prepare local configuration input
+        run: touch local.properties
       - name: Build native full debug APK
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
